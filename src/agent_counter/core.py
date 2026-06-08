@@ -74,7 +74,7 @@ class AgentCounter:
 
         Args:
             name: Counter name.
-            by:   Amount to subtract (positive integer).
+            by:   Amount to subtract (may be negative, which adds).
 
         Returns:
             New counter value.
@@ -137,7 +137,9 @@ class AgentCounter:
     def top(self, n: int) -> list[tuple[str, int]]:
         """Return the *n* counters with the highest values.
 
-        Ties are broken alphabetically by name (ascending).
+        Ties are broken alphabetically by name (ascending). A non-positive
+        *n* returns an empty list; an *n* larger than the number of
+        counters simply returns all of them.
 
         Args:
             n: Number of entries to return.
@@ -145,13 +147,17 @@ class AgentCounter:
         Returns:
             List of ``(name, value)`` pairs, highest value first.
         """
+        if n <= 0:
+            return []
         pairs = sorted(self._data.items(), key=lambda kv: (-kv[1], kv[0]))
         return pairs[:n]
 
     def bottom(self, n: int) -> list[tuple[str, int]]:
         """Return the *n* counters with the lowest values.
 
-        Ties are broken alphabetically by name (ascending).
+        Ties are broken alphabetically by name (ascending). A non-positive
+        *n* returns an empty list; an *n* larger than the number of
+        counters simply returns all of them.
 
         Args:
             n: Number of entries to return.
@@ -159,6 +165,8 @@ class AgentCounter:
         Returns:
             List of ``(name, value)`` pairs, lowest value first.
         """
+        if n <= 0:
+            return []
         pairs = sorted(self._data.items(), key=lambda kv: (kv[1], kv[0]))
         return pairs[:n]
 
